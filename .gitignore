@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+
+# Local configuration and data
+.env
+.env.*
+!.env.example
+data/
+uploads/
+reports/
+test-data/
+*.sqlite3
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Generated Next.js types and local FYP documents
+frontend/next-env.d.ts
+*.tsbuildinfo
+/docs/*.docx

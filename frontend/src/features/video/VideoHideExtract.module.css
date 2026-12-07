@@ -1,0 +1,65 @@
+.workspace {
+  --gutter: clamp(16px, 2.2vw, 30px);
+  min-width: 0;
+  border: 1px solid var(--ink);
+  background: var(--surface);
+  box-shadow: 7px 7px 0 #d5d3cc;
+}
+
+.windowBar { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; min-height: 46px; padding: 10px var(--gutter); background: var(--ink); color: #fcfcfd; font-size: 11px; }
+.windowIcon { width: 13px; height: 10px; border: 1px solid #fcfcfd; border-top: 3px solid #fcfcfd; }
+.apiBadge { display: inline-flex; align-items: center; gap: 7px; margin-inline-start: auto; color: #e1e0dd; font-size: 10px; }
+.dot { width: 6px; height: 6px; background: #aaa8a2; }
+.apiready .dot { background: var(--accent); }
+.apioffline .dot { background: #eea39e; }
+.topline { padding: 23px var(--gutter) 16px; }
+.topline h2 { margin: 0; font: 550 clamp(24px, 3vw, 33px)/1.12 var(--display); letter-spacing: -.04em; }
+
+.tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-inline: var(--gutter); background: var(--inset); }
+.tabs button { display: grid; place-items: center; min-height: 43px; padding: 8px; border-bottom: 2px solid transparent; color: var(--muted); cursor: pointer; font-size: 12px; transition: color var(--motion), background var(--motion), border-color var(--motion); }
+.tabs button:hover { color: var(--ink); background: #d5d3cc; }
+.tabs button.activeTab { color: var(--ink); border-bottom-color: #937000; background: var(--accent-soft); font-weight: 700; }
+
+.form { display: grid; gap: 15px; padding: 19px var(--gutter) 22px; }
+.fileField { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); align-items: center; gap: 14px; }
+.fieldCopy label { font: 650 16px/1.2 var(--display); }
+.fieldCopy p { margin: 4px 0 0; color: var(--muted); font-size: 11px; line-height: 1.45; }
+
+.dropzone { position: relative; display: flex; min-width: 0; min-height: 63px; align-items: center; gap: 9px; padding: 9px; border: 1px dashed #96938b; background: #f8f7f3; cursor: pointer; transition: border-color var(--motion), background var(--motion); }
+.dropzone:hover, .dropzone.hasFile { border-color: #937000; background: #fbf2ce; }
+.dropzone.hasFile { border-style: solid; }
+.dropzone:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+.dropzone input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.fileIcon { display: grid; width: 29px; height: 29px; flex: 0 0 auto; place-items: center; background: var(--inset); font-size: 17px; }
+.hasFile .fileIcon { background: var(--accent-soft); }
+.fileDetails { display: grid; min-width: 0; flex: 1; gap: 2px; }
+.fileDetails strong { overflow: hidden; font: 650 14px/1.2 var(--display); text-overflow: ellipsis; white-space: nowrap; }
+.fileDetails small { color: var(--muted); font-size: 10px; }
+.browse { padding: 5px 7px; border: 1px solid var(--line); font-size: 10px; }
+
+.formFooter { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-top: 3px; }
+.formFooter p { max-width: 29ch; margin: 0; color: var(--muted); font-size: 10px; line-height: 1.45; }
+.submit { display: inline-flex; flex: 0 0 auto; min-height: 44px; align-items: center; justify-content: center; gap: 12px; padding: 8px 13px; background: var(--accent); color: #040404; cursor: pointer; font-size: 12px; font-weight: 700; transition: background var(--motion), transform var(--motion); }
+.submit:hover:not(:disabled) { background: #e4b615; }
+.submit:active:not(:disabled) { transform: translateY(1px); }
+.submit:disabled { background: var(--inset); color: var(--muted); cursor: not-allowed; }
+
+.error { margin: 0; padding: 11px 12px; border-left: 3px solid #952f2c; background: #f7e7e5; color: #782420; font-size: 12px; }
+.result { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; padding: 11px 12px; border-left: 3px solid #937000; background: var(--accent-soft); font-size: 12px; }
+.result div { display: grid; min-width: 0; gap: 3px; }
+.result span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.result a { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+.note { display: flex; align-items: flex-start; gap: 10px; padding: 14px var(--gutter); background: var(--inset); }
+.noteIcon { display: grid; width: 17px; height: 17px; flex: 0 0 auto; place-items: center; border: 1px solid #77736a; font-size: 11px; }
+.note p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+.note strong { color: var(--ink); }
+
+@media (max-width: 590px) {
+  .fileField { grid-template-columns: 1fr; gap: 8px; }
+  .formFooter { align-items: stretch; flex-direction: column; gap: 9px; }
+  .formFooter p { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .submit:active:not(:disabled) { transform: none; }
+}
